@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<link rel="stylesheet" href="css/style.css">
+
+
+
+
+<style>
+
+* 
+{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body
+{
+   margin: 0%;
+   padding: 0%; 
+   font-family: 'Times New Roman', Times, serif;
+     background: #fff6e5;
+     min-height: 100vh; 
+     
+}
+
+.nav1 
+{
+  position: fixed;
+  display: flex;
+  box-shadow: 0px 4px 6px rgba(0,0,0,0.3);
+  width: 100%;
+  justify-content: flex-end;
+  transition: transform 0.3s ease;
+
+   background: #8a6674;
+  color: #4a2e2e;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.nav1 a
+{
+    text-decoration: none;
+    color: #4a2e2e;
+}
+.nav1 li 
+{
+  list-style: none;
+  color: #4a2e2e;
+  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: 5px;
+  transition: 0.3s;
+  justify-content: flex-end;
+  margin-left: 20px;
+  padding: 20px;
+  font-size: 20px;
+  
+}
+
+
+.nav1 li:hover 
+{
+  background: #d8c2c9;
+  transform: scaleY(0.9);
+  
+}
+
+.nav1 li.active {
+  background: #d8c2c9;
+  font-weight: bold;
+}
+
+
+img
+{
+    border-radius: 10%;
+    width: 330px;
+    
+    transition: transform 0.5s ease;
+    box-shadow: 0px 4px 6px rgba(0,0,0,0.3);
+}
+
+img:hover
+{
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0px 10px 20px rgba(0,0,0,0.3);
+}
+
+.intro
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 100px;
+    flex-wrap: wrap;
+    height: 70vh;
+}
+
+.text
+{
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
+    
+}
+
+.text h1
+{
+    color: #4a2e2e;
+    font-size: 55px;
+    font-style: italic;
+    font-family: 'Times New Roman', Times, serif
+   
+}
+
+.text p
+{
+     color: #4a2e2e;
+    font-size: 25px;
+    font-family: 'Times New Roman', Times, serif;
+    line-height: 1.8;
+}
+
+
+.paragraph {
+  display: flex;
+  justify-content: center;
+  gap: 70px;
+  padding: 40px;
+  flex-wrap: wrap;
+}
+
+.card 
+{
+  background: #ffffff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  padding: 20px 25px;
+  border-radius: 16px;
+  width: 500px;
+
+
+
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.card p 
+{
+  margin: 0;
+  line-height: 1.6;
+  font-size: 22px;
+  font-family: 'Times New Roman', Times, serif;
+  color: #4a2e2e;
+}
+
+.card 
+{
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover 
+{
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+hr
+{
+    height: 0.1px;
+    background: #d3d3d3;
+    border: none;
+    width: 90%;
+    margin: 20px auto;
+}
+
+.section
+{
+    display: none;
+    padding: 40px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    padding: 100px 40px 40px;
+    flex: 1;
+    
+}
+
+
+.section.active
+{
+    display: block;
+    opacity: 1;
+}
+
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  padding: 80px;
+  color: #4a2e2e;
+}
+
+.about-left h1 {
+  font-size: 55px;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.about-left p {
+  font-size: 20px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.about-left h2,
+.about-right h2 {
+  font-size: 28px;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+
+.edu p {
+  background: white;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  transition: 0.3s;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  color: #4a2e2e;
+}
+
+.edu p:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+
+.skills span {
+  padding: 12px 20px;
+  border-radius: 25px;
+  background: #ffffff;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  font-size: 16px;
+  transition: 0.3s;
+  cursor: pointer;
+  color: #4a2e2e;
+}
+
+.skills span:hover {
+  background: #8a6674;
+  color: #fff6e5;
+  transform: translateY(-5px) scale(1.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+
+.software {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+
+.software img {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: white;
+  padding: 8px;
+  transition: 0.3s;
+ border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+
+.software img:hover {
+  transform: translateY(-10px) scale(1.1);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+
+@media (max-width: 900px) {
+  .about-content {
+    grid-template-columns: 1fr;
+    padding: 40px;
+  }
+}
+
+
+#projects h2 {
+  text-align: center;
+  font-size: 60px;
+  margin-bottom: 50px;
+  color: #4a2e2e;
+  font-style: italic;
+}
+
+/* CONTAINER */
+.midterms-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 50px;
+
+  display: grid;
+  grid-template-columns: 1fr; /* one column clean */
+  gap: 30px;
+}
+
+/* CARD */
+.midterms-container p {
+  background: #ffffff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 30px;
+  border-radius: 20px;
+
+  color: #4a2e2e;
+  line-height: 1.9;
+  font-size: 20px;
+
+ border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+/* HOVER */
+.midterms-container p:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(138,102,115,0.5);
+}
+
+/* BUTTON */
+.link-row {
+  display: inline-block;
+  width: fit-content;
+
+  padding: 12px 25px;
+  font-size: 16px;
+
+  background: transparent;
+  border: 2px solid #8a6674;
+  color: #8a6674;
+
+  border-radius: 25px;
+  text-decoration: none;
+  transition: 0.3s;
+
+}
+
+/* BUTTON HOVER */
+.link-row:hover {
+  background: #8a6674;
+  color: #fff6e5;
+  transform: scale(1.08);
+  box-shadow: 0 0 15px rgba(138, 102, 116, 0.6);
+}
+
+/* ALIGN BUTTON UNDER TEXT */
+.midterms-container p + .link-row {
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+
+/* SUBTITLE */
+.midterms-container h2 {
+  text-align: center;
+  font-size: 30px;
+  color: #4a2e2e;
+  margin-bottom: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  #projects h2 {
+    font-size: 40px;
+  }
+
+  .midterms-container {
+    padding: 20px;
+  }
+
+  .midterms-container p {
+    font-size: 16px;
+    padding: 20px;
+  }
+}
+
+
+footer {
+  background: #8a6674; 
+  text-align: center;
+  padding: 20px;
+  width: 100%; 
+  position: static; 
+  margin-top: auto;
+  color: #4a2e2e;
+}
+
+footer a {
+  color: #4a2e2e;
+  text-decoration: none;
+  margin: 0 10px;
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: #ffffff;
+}
+
+
+
+
+</style>
+</head>
+
+<body>
+
+
+
+
+
+
+
+
+    <ul class="nav1">
+        <li><a href="#" onclick="showSection('home', event)">Home</a></li>
+        <li><a href="#" onclick="showSection('about', event)">About</a></li>
+        <li><a href="#" onclick="showSection('projects', event)">Projects</a></li>
+    </ul>
+
+    
+<section id="home" class="section">
+    <div class="intro">
+        <img src="../gela/photo.jpg">
+
+
+        <div class="text">
+            <h1>Hi, I'm Angela</h1>
+            <p> I'm a first-year student pursuing Bachelor of Science in Information Technology (BSIT) at Pampanga State Agricultural University (PSAU).</p>
+         </div>
+    </div>
+
+    
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<hr>
+
+
+<br>
+<br>
+<br>
+
+    <div class="paragraph">
+
+      <div class="card">
+        <p>
+        This portfolio shows the laboratory tasks I've completed in the WS101 course. So far, I've started learning basic HTML and Java, 
+        which I really enjoy and look forward to improving as I continue my IT journey.
+        </p>
+      </div>
+
+      <div class="card">
+        <p>
+        I'm eager to grow my software skills and gain more experience in IT, and I look forward to learning, experimenting,
+         and exploring all the opportunities this field has to offer.
+        </p>
+      </div>
+    </div>
+    </section>
+
+
+
+<section id="about" class="section">
+
+<div class="about-content">
+
+
+    <div class="about-left">
+      <h1>I'm Angela Nicole Almario</h1>
+      <p>
+        A BSIT student at PSAU who loves creating designs and building prototypes.
+        I’m passionate about learning new things and always looking for ways to improve my skills.
+      </p>
+
+      <h2>Education</h2>
+      <div class="edu">
+        <p><strong>Pampanga State Agricultural University</strong><br>
+        BS Information Technology (Currently Studying)</p>
+
+        <p><strong>Magalang Christian Ecumenical School</strong><br>
+        STEM Strand (2023–2025)<br>
+        Consistent Honors</p>
+      </div>
+    </div>
+
+  
+    <div class="about-right">
+
+      <h2>Skills</h2>
+      <div class="skills">
+        <span>Prototyping</span>
+        <span>HTML & CSS</span>
+        <span>Layout Design</span>
+        <span>UI/UX Design</span>
+      </div>
+
+      <h2>Software</h2>
+      <div class="software">
+        <img src="../gela/figma.jpg">
+        <img src="../gela/html.jpg">
+        <img src="../gela/java.jpg">
+        <img src="../gela/python-logo.jpg">
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+ <section id="projects" class="section">
+
+
+ 
+
+  <div class="midterms-container">
+        <h2><i class="fa-solid fa-code"></i> Midterm Labs</h2>
+        
+
+        <p><strong> Midterm Lab Task 1: Resume Writing using HTML</strong>
+        In this activity, I created a personal resume using HTML. I added a profile picture, used proper heading tags, 
+        and organized the content using paragraphs, lines, and lists.
+        </p>
+        <a href="resume.html" class="link-row">
+            <span>View Project</span>
+           
+        </a>
+
+        <p><strong> Midterm Task 2: Nested List</strong>
+        In this activity, I created an HTML file with ordered and unordered lists, and also used tables to present 
+        information in a clean and organized way.
+        </p>
+        <a href="Exer2List.html" class="link-row">
+            <span>View Project</span>
+        </a>
+
+
+        <p><strong> Midterm Task 3: Image Maps</strong>
+        In this activity, I created a web navigation tool using an image map by adding clickable areas on an image.</p>
+        <a href="img_map.html" class="link-row">
+            <span>View Project</span>
+            
+        </a>
+
+          <p><strong> Midterm Task 4: HTML Forms</strong>
+          In this activity, I created an HTML form with different input elements like text fields, email, password, radio buttons, 
+          checkboxes, and dropdowns, and arranged them properly.
+        </p>
+        <a href="html_forms.html" class="link-row">
+            <span>View Project</span>
+            
+        </a>
+
+
+        <p><strong> Midterm Lab Task 5: Applying CSS Style</strong>
+        In this activity, I styled my resume using internal and inline CSS. I customized the layout, text, and image, 
+        and added links for navigation.</p>
+        <a href="resume_css.html" class="link-row">
+            <span>View Project</span>
+            
+        </a>
+
+        <p><strong>Midterm Task 6: Using CSS Display Property</strong>
+        In this activity, I used block, inline, and inline-block to arrange elements properly and recreate simple 
+        layouts like forms and search bars.</p>
+        <a href="LabTask6-1.html" class="link-row">
+            <span>View Project</span>
+           
+        </a>
+
+
+        <p><strong>Midterm Lab Task 7: Sample Web</strong>
+        In this activity, I created a sample website with navigation, headings, and a footer. I also made it responsive to 
+        adjust on different screen sizes.</p>
+        <a href="document.html" class="link-row">
+            <span>View Project</span>
+          
+        </a>
+
+    </div>
+
+
+ </section>
+
+
+   <footer>
+    © 2026 Angela Portfolio <br>
+    <a href="mailto:analmario0631@iskwela.psau.edu.ph">analmario0631@iskwela.psau.edu.ph</a>
+    |
+    <a href="tel:+639675744933">0967-574-4933</a>
+  </footer>
+
+
+
+
+    <script>
+
+            function showSection(id, event) {
+    event.preventDefault();
+
+    const navItems = document.querySelectorAll('.nav1 li');
+    const activeSection = document.querySelector('.section.active');
+
+    // fade out current section
+    if (activeSection) {
+        activeSection.style.opacity = "0";
+
+        setTimeout(() => {
+        activeSection.classList.remove('active');
+
+        // show new section
+        const newSection = document.getElementById(id);
+        newSection.classList.add('active');
+
+        // fade in
+        setTimeout(() => {
+            newSection.style.opacity = "1";
+        }, 50);
+
+        }, 400);
+    }
+
+    // nav active highlight
+    navItems.forEach(item => item.classList.remove('active'));
+    event.target.parentElement.classList.add('active');
+    }
+
+    // default page
+    document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("home").classList.add("active");
+    });
+
+        </script>
+
+
+
+
+</body>
+</html>
+
+
+
